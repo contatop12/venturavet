@@ -93,6 +93,21 @@ Requisições a arquivos estáticos não são cobradas nem contam no limite do p
 
 ### Virar a chave do domínio (tira o WordPress do ar)
 
+> **Feito em 26/11/2026, por rota.** `venturavet.com.br` passou a ser atendido pelo Worker com a rota `venturavet.com.br/*` (bloco `routes` do `wrangler.jsonc`), sem alterar nenhum registro DNS. O `custom_domain` foi recusado pela Cloudflare (erro 100117: o hostname ainda tem o registro A da hospedagem antiga, `2.24.68.90`) e o projeto não tem permissão de DNS. O e-mail da equipe fica na Locaweb (MX → `mail.ita.locaweb.com.br`) e não depende do registro A da raiz; os 28 registros de e-mail e subdomínios foram conferidos antes e depois, idênticos.
+>
+> **Para voltar ao WordPress:** remova a rota em *Workers → venturavet → Domains & Routes*. O registro A continua lá, então o site antigo volta na hora.
+>
+> **Falta fazer no painel da Cloudflare** (o token do projeto não alcança):
+>
+> - *SSL/TLS → Edge Certificates → Always Use HTTPS*: hoje `http://venturavet.com.br` responde 200 sem redirecionar para `https` (o WordPress fazia esse redirecionamento).
+> - `www` → raiz por *Redirect Rule* (modelo *Redirect from WWW to root*). Hoje quem redireciona o `www` é o WordPress da hospedagem antiga: funciona, mas depende de ela continuar no ar e erra o destino de páginas que não existiam lá (`www…/castracao/` cai num artigo do blog).
+> - Desativar o *robots.txt gerenciado* (passo 4 abaixo).
+> - Opcional: apagar o registro A da raiz e trocar a rota por `custom_domain` (passos 1 e 2 abaixo), para a Cloudflare cuidar do DNS.
+>
+> `workers_dev` continua `true`: a URL de teste responde com `noindex` e o Rankeando pode estar apontando para ela. Mude para `false` só depois de conferir isso.
+
+Roteiro original, pelo `custom_domain` (referência para a troca opcional acima):
+
 Antes de começar, exporte do Search Console o relatório de *Desempenho* (páginas e consultas, 16 meses): é a linha de base para comparar depois.
 
 1. No DNS da Cloudflare, apague os registros `A`/`AAAA`/`CNAME` de `venturavet.com.br` e de `www` que apontam para a hospedagem atual. **Não apague os registros `TXT`**: os dois `google-site-verification` são a verificação do Search Console, e o `v=spf1` é do e-mail.
