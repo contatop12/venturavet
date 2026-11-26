@@ -96,6 +96,7 @@ export async function renderPage(meta: PageMeta, body: string, assets: Assets, e
 <main id="conteudo" tabindex="-1">${bodyHtml}</main>
 <x-include src="footer"></x-include>
 <x-include src="whatsapp-float"></x-include>
+<x-include src="cookie-aviso"></x-include>
 <x-include src="atendimento"></x-include>
 </body></html>`;
 

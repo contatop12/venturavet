@@ -1,3 +1,5 @@
+import { initCookies, isDenied } from './cookies';
+
 declare const __GTM_ID__: string;
 declare global {
   interface Window { dataLayer: unknown[] }
@@ -6,6 +8,7 @@ declare global {
 /**
  * Google Tag Manager carregado só após a primeira interação (ou 4 s ocioso):
  * mantém o carregamento inicial livre de scripts de terceiros.
+ * Com recusa de cookies guardada ("Recusar" no aviso), a tag não carrega em página nenhuma.
  * Cliques em WhatsApp/telefone viram eventos para medir conversão.
  */
 export function initAnalytics() {
@@ -13,7 +16,7 @@ export function initAnalytics() {
   const id = __GTM_ID__;
   let loaded = false;
   const load = () => {
-    if (loaded || !id) return;
+    if (loaded || !id || isDenied()) return;
     loaded = true;
     window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
     const s = document.createElement('script');
@@ -21,6 +24,7 @@ export function initAnalytics() {
     s.src = `https://www.googletagmanager.com/gtm.js?id=${id}`;
     document.head.appendChild(s);
   };
+  initCookies(() => loaded, () => { events.forEach((e) => removeEventListener(e, once)); load(); });
   const events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
   const once = () => { load(); events.forEach((e) => removeEventListener(e, once)); };
   events.forEach((e) => addEventListener(e, once, { passive: true, once: true }));
