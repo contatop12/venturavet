@@ -62,12 +62,16 @@
   "workers_dev": true,
   "preview_urls": true,
 
-  // Domínio próprio (virada em 26/11/2026, a pedido do usuário). O `custom_domain` cria e mantém o registro DNS
-  // e o certificado de venturavet.com.br. Em deploy não interativo (Workers Builds) o wrangler substitui o
-  // registro A/AAAA/CNAME que existir nesse hostname; MX, TXT e os subdomínios de e-mail não são tocados.
-  // Para voltar ao WordPress: tire este bloco, remova o domínio em Workers → venturavet → Domains e recrie
-  // o registro A de venturavet.com.br → 2.24.68.90 (proxied).
+  // Domínio próprio (virada em 26/11/2026, a pedido do usuário), por ROTA: o Worker atende tudo em
+  // venturavet.com.br/* e nenhum registro DNS muda. O registro A da raiz (→ 2.24.68.90, hospedagem antiga)
+  // continua existindo, só deixa de ser consultado; MX, TXT e os subdomínios de e-mail ficam intocados.
+  // Para voltar ao WordPress: remova a rota em Workers → venturavet → Domains & Routes (e este bloco).
+  //
+  // Não foi usado `custom_domain` porque a Cloudflare recusa o hostname enquanto existir o registro A antigo
+  // (erro 100117) e nem o token do projeto nem o Workers Builds têm permissão de DNS para apagá-lo.
+  // Quando alguém com acesso ao DNS apagar esse registro, dá para trocar a rota por
+  // { "pattern": "venturavet.com.br", "custom_domain": true }, que passa a cuidar do DNS e do certificado.
   "routes": [
-    { "pattern": "venturavet.com.br", "custom_domain": true }
+    { "pattern": "venturavet.com.br/*", "zone_name": "venturavet.com.br" }
   ]
 }
