@@ -26,6 +26,8 @@
 .pg-trat {
   .tcards a.tcard__go { margin-top: 0.75rem; display: inline-flex; font-weight: 700; color: var(--paraiso-texto); }
   .tcards .card { display: flex; flex-direction: column; align-items: flex-start; }
+  /* No máximo três por linha: com cinco cartões fica 3 + 2 (e 3 + 3 com seis), sem um cartão sozinho na última linha. */
+  @media (min-width: 1100px) { .tcards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .tblock { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(1.25rem, 3vw, 2.5rem); align-items: start; }
   .tblock__icon { width: 4rem; height: 4rem; padding: 1rem; border-radius: 999px; background: var(--tinta); color: var(--laranja); }
   .tblock h2 { font-size: var(--step-3); letter-spacing: -0.03em; }

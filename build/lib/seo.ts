@@ -2,7 +2,7 @@
  * <head> e dados estruturados (JSON-LD em grafo com @id estáveis).
  * Regra: o schema só descreve o que está visível na página.
  */
-import { site, services, team, waLink, type Service } from './site.ts';
+import { site, services, hiddenServices, team, waLink, type Service } from './site.ts';
 import type { Post } from './posts.ts';
 import { categoryName } from './posts.ts';
 
@@ -71,7 +71,8 @@ function organization() {
       { '@type': 'ContactPoint', contactType: 'reservations', telephone: `+${site.whatsapp.number}`, url: waLink(), areaServed: 'BR', availableLanguage: 'Portuguese' },
     ],
     sameAs: [...Object.values(site.social), site.google.mapsUrl],
-    knowsAbout: ['Clínica veterinária', 'Ortopedia veterinária', 'Oftalmologia veterinária', 'Dermatologia veterinária', 'Endocrinologia veterinária', 'Odontologia veterinária', 'Neurologia veterinária', 'Cardiologia veterinária', 'Oncologia veterinária', 'Medicina felina', 'Cat Friendly Practice', 'Castração de cães e gatos', 'Laboratório veterinário', 'Hotel para gatos', 'Day care para cães', 'Hotel para cães', 'Natação para cães', 'Banho e tosa'],
+    knowsAbout: ['Clínica veterinária', 'Ortopedia veterinária', 'Oftalmologia veterinária', 'Dermatologia veterinária', 'Endocrinologia veterinária', 'Odontologia veterinária', 'Neurologia veterinária', 'Cardiologia veterinária', 'Oncologia veterinária', 'Medicina felina', 'Cat Friendly Practice', 'Castração de cães e gatos', 'Laboratório veterinário', 'Hotel para gatos', 'Day care para cães', 'Hotel para cães', 'Natação para cães', 'Banho e tosa']
+      .filter((k) => !hiddenServices.some((h) => h.serviceType === k)), // áreas ocultas em site.ts não entram no schema
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Serviços do Ventura Vet',

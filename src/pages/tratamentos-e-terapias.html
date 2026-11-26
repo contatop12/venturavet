@@ -12,7 +12,7 @@ priority: 0.8
 bodyClass: pg-trat
 --->
 
-<!-- CONFIRMAR COM CLIENTE: oferta atual de cada tratamento (fisioterapia, acupuntura, odontologia, oncologia/quimioterapia, fluidoterapia, internação diurna), profissionais e agendas, recebimento de encaminhamentos externos, condições da internação diurna e vigência do Cat Friendly Practice. Revisão da responsável técnica (nome e data) após aprovação. -->
+<!-- CONFIRMAR COM CLIENTE: oferta atual de cada tratamento (fisioterapia, acupuntura, odontologia, fluidoterapia, internação diurna; oncologia/quimioterapia está oculta desde 26/11/2026), profissionais e agendas, recebimento de encaminhamentos externos, condições da internação diurna e vigência do Cat Friendly Practice. Revisão da responsável técnica (nome e data) após aprovação. -->
 
 <section class="page-hero">
   <div class="wrap">
@@ -69,7 +69,7 @@ bodyClass: pg-trat
       <li class="card"><x-icon name="accessibility"></x-icon><h3>Fisioterapia e reabilitação</h3><p>Mobilidade e recuperação funcional, conforme avaliação.</p><a class="tcard__go" href="#fisioterapia">Entender o atendimento</a></li>
       <li class="card"><x-icon name="hand-heart"></x-icon><h3>Acupuntura</h3><p>Recurso complementar em determinados casos.</p><a class="tcard__go" href="#acupuntura">Entender o atendimento</a></li>
       <li class="card"><x-icon name="sparkles"></x-icon><h3>Cuidados odontológicos</h3><p>Avaliação da boca e orientação dos cuidados necessários.</p><a class="tcard__go" href="#odontologia">Entender o atendimento</a></li>
-      <li class="card"><x-icon name="stethoscope"></x-icon><h3>Atendimento oncológico</h3><p>Avaliação e acompanhamento de pacientes com suspeita ou diagnóstico.</p><a class="tcard__go" href="#oncologia">Entender o atendimento</a></li>
+      <!-- OCULTO (26/11/2026): <li class="card"><x-icon name="stethoscope"></x-icon><h3>Atendimento oncológico</h3><p>Avaliação e acompanhamento de pacientes com suspeita ou diagnóstico.</p><a class="tcard__go" href="#oncologia">Entender o atendimento</a></li> -->
       <li class="card"><x-icon name="activity"></x-icon><h3>Fluidoterapia</h3><p>Administração de fluidos prescritos conforme as necessidades do paciente.</p><a class="tcard__go" href="#fluidoterapia">Entender o atendimento</a></li>
       <li class="card"><x-icon name="clock"></x-icon><h3>Internação diurna</h3><p>Acompanhamento durante o funcionamento da clínica, quando indicado.</p><a class="tcard__go" href="#internacao">Entender o atendimento</a></li>
     </ul>
@@ -122,6 +122,8 @@ bodyClass: pg-trat
   </div>
 </section>
 
+<!-- OCULTO (26/11/2026), a pedido: seção de Oncologia. Ao voltar, tirar este comentário e devolver a Fluidoterapia e a Internação
+     às classes originais (Fluidoterapia sem `section--nevoa`, Internação com `section--nevoa`), para manter os fundos alternados.
 <section class="section section--nevoa" id="oncologia" aria-labelledby="onco-titulo">
   <div class="wrap tblock">
     <x-icon name="stethoscope" class="tblock__icon"></x-icon>
@@ -136,8 +138,9 @@ bodyClass: pg-trat
     </div>
   </div>
 </section>
+-->
 
-<section class="section" id="fluidoterapia" aria-labelledby="fluido-titulo">
+<section class="section section--nevoa" id="fluidoterapia" aria-labelledby="fluido-titulo">
   <div class="wrap tblock">
     <x-icon name="activity" class="tblock__icon"></x-icon>
     <div>
@@ -151,7 +154,7 @@ bodyClass: pg-trat
   </div>
 </section>
 
-<section class="section section--nevoa" id="internacao" aria-labelledby="internacao-titulo">
+<section class="section" id="internacao" aria-labelledby="internacao-titulo">
   <div class="wrap tblock">
     <x-icon name="clock" class="tblock__icon"></x-icon>
     <div>
@@ -268,7 +271,7 @@ bodyClass: pg-trat
       <details class="faq__item" name="faq-trat"><summary>Quantas sessões serão necessárias?</summary><div class="faq__answer"><p>A quantidade e a frequência dependem da avaliação e da evolução. Não existe um número único para todos os pacientes.</p></div></details>
       <details class="faq__item" name="faq-trat"><summary>A fisioterapia é igual à natação?</summary><div class="faq__answer"><p>Não. A reabilitação envolve planejamento conforme a necessidade do paciente. Uma aula de natação não equivale automaticamente a uma sessão terapêutica.</p></div></details>
       <details class="faq__item" name="faq-trat"><summary>A acupuntura substitui outros tratamentos?</summary><div class="faq__answer"><p>Não necessariamente. Sua utilização deve ser avaliada como parte do planejamento de cuidados.</p></div></details>
-      <details class="faq__item" name="faq-trat"><summary>Todo paciente oncológico precisa de quimioterapia?</summary><div class="faq__answer"><p>Não. A indicação depende da avaliação e das características do caso.</p></div></details>
+      <!-- OCULTO (26/11/2026): <details class="faq__item" name="faq-trat"><summary>Todo paciente oncológico precisa de quimioterapia?</summary><div class="faq__answer"><p>Não. A indicação depende da avaliação e das características do caso.</p></div></details> -->
       <details class="faq__item" name="faq-trat"><summary>Posso agendar apenas a aplicação de soro?</summary><div class="faq__answer"><p>Informe a necessidade e a prescrição, quando houver. A equipe verificará as condições de avaliação e realização.</p></div></details>
       <details class="faq__item" name="faq-trat"><summary>A internação é 24 horas?</summary><div class="faq__answer"><p>Não. A estrutura apresentada é de internação diurna, conforme avaliação e disponibilidade.</p></div></details>
       <details class="faq__item" name="faq-trat"><summary>Quanto custa o tratamento?</summary><div class="faq__answer"><p>Consulte os valores do atendimento indicado e esclareça o que está incluído antes de contratar.</p></div></details>

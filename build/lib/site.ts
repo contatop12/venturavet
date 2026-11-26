@@ -240,11 +240,17 @@ export type Service = {
   consult?: string;
   /** Especialidades: slug em `team` de quem responde pelo atendimento (vazio enquanto o cliente não confirmar). */
   professional?: string;
+  /**
+   * Serviço oculto: sai do menu, das grades, do schema, do sitemap e do llms.txt; a página não é gerada
+   * e o endereço redireciona (302) para /especialistas/. Para voltar a exibir, apague a linha `hidden: true`
+   * e os trechos marcados com "OCULTO" em src/pages/.
+   */
+  hidden?: boolean;
 };
 
 const wa = (txt: string) => `Olá! Vim pelo site do Ventura Vet e gostaria de ${txt}`;
 
-export const services: Service[] = [
+const allServices: Service[] = [
   // ---------- Os sete cartões da home (ordem do briefing de nov/2026) ----------
   {
     slug: 'clinica-veterinaria', path: '/clinica-veterinaria/', name: 'Clínica Veterinária', navName: 'Clínica Veterinária',
@@ -359,7 +365,7 @@ export const services: Service[] = [
   },
   {
     slug: 'tratamentos-e-terapias', path: '/tratamentos-e-terapias/', name: 'Tratamentos e Terapias', navName: 'Tratamentos e Terapias',
-    short: 'Fluidoterapia, oncologia, reabilitação e outros cuidados indicados pela equipe veterinária.', cta: 'Conheça os tratamentos',
+    short: 'Fluidoterapia, reabilitação e outros cuidados indicados pela equipe veterinária.', cta: 'Conheça os tratamentos',
     icon: 'pill', image: 'consultorio-clinico-ventura.jpg',
     imageAlt: 'Consultório clínico do Ventura com mesa de atendimento e armários',
     serviceType: 'Tratamentos e terapias veterinárias', waMessage: wa('informações sobre tratamentos e terapias para meu pet.'), group: 'clinica',
@@ -415,7 +421,8 @@ export const services: Service[] = [
     area: 'fisioterapia', consult: 'Consultar fisioterapia', professional: 'lais-suda',
   },
   {
-    // CONFIRMAR COM CLIENTE: profissional responsável pela Neurologia (a spec deixa nome e CRMV pendentes).
+    // OCULTO a pedido do usuário (26/11/2026). CONFIRMAR COM CLIENTE: profissional responsável pela Neurologia (a spec deixa nome e CRMV pendentes).
+    hidden: true,
     slug: 'neurologia-veterinaria', path: '/neurologia-veterinaria/', name: 'Neurologia Veterinária', navName: 'Neurologia',
     short: 'Avaliação de alterações relacionadas ao sistema nervoso.', cta: 'Conheça a neurologia',
     icon: 'brain', image: 'equipe-ventura-parede-verde.jpg',
@@ -440,7 +447,8 @@ export const services: Service[] = [
     area: 'oftalmologia', consult: 'Consultar oftalmologia', professional: 'graziele-massae-shimamura',
   },
   {
-    // CONFIRMAR COM CLIENTE: profissional responsável pela Oncologia (a spec deixa nome e CRMV pendentes).
+    // OCULTO a pedido do usuário (26/11/2026). CONFIRMAR COM CLIENTE: profissional responsável pela Oncologia (a spec deixa nome e CRMV pendentes).
+    hidden: true,
     slug: 'oncologia-veterinaria', path: '/oncologia-veterinaria/', name: 'Oncologia Veterinária', navName: 'Oncologia',
     short: 'Avaliação e acompanhamento de pacientes com suspeita ou diagnóstico de doença oncológica.', cta: 'Conheça a oncologia',
     icon: 'ribbon', image: 'equipe-ventura-parede-verde.jpg',
@@ -487,6 +495,11 @@ export const services: Service[] = [
     serviceType: 'Teste de FIV e FeLV para gatos', waMessage: wa('consultar o teste de FIV e FeLV para meu gato.'), group: 'exame', audience: 'Tutores de gatos',
   },
 ];
+
+/** Serviços ocultos (`hidden: true`): ficam fora de `services` e, por isso, de tudo o que o site exibe. */
+export const hiddenServices = allServices.filter((s) => s.hidden);
+/** Serviços exibidos no site. */
+export const services: Service[] = allServices.filter((s) => !s.hidden);
 
 /** Serviço por slug (evita depender da ordem do array). */
 export function svc(slug: string): Service {

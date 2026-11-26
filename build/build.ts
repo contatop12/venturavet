@@ -12,7 +12,7 @@ import { bundleAsync, browserslistToTargets, Features } from 'lightningcss';
 import sharp from 'sharp';
 import * as cheerio from 'cheerio';
 import { paths } from './lib/paths.ts';
-import { site, services, categories, svc, areas, team } from './lib/site.ts';
+import { site, services, hiddenServices, categories, svc, areas, team } from './lib/site.ts';
 import { getPosts, resetPosts, relatedPosts, categoryName, formatDate, type Post } from './lib/posts.ts';
 import { renderPage, parsePage, type Assets } from './lib/render.ts';
 import { getImage, makeOgImage, makeAppIcons } from './lib/images.ts';
@@ -105,6 +105,8 @@ async function buildPages(assets: Assets) {
     const { meta: fm, body } = parsePage(src);
     const meta = { ...fm } as PageMeta & { ogSource?: string; imageSource?: string };
     if (!meta.path || !meta.title || !meta.description) throw new Error(`${f}: front-matter precisa de path, title e description`);
+    // Página de serviço oculto (`hidden` em site.ts): não é gerada; o endereço redireciona (ver buildStatic).
+    if (hiddenServices.some((s) => s.slug === meta.service)) continue;
     const slug = meta.path === '/' ? 'home' : meta.path.replace(/\//g, '');
     if (meta.ogSource) meta.ogImage = await makeOgImage(meta.ogSource, slug || 'pagina');
     const images: string[] = [];
@@ -397,6 +399,18 @@ ${posts.slice(0, 30).map((p) => `- [${p.meta.post!.title}](${abs(p.meta.path)}):
 
 async function buildStatic() {
   if (existsSync(paths.static)) await cp(paths.static, paths.dist, { recursive: true });
+  // Serviços ocultos (`hidden` em site.ts): o endereço da página leva à lista de especialidades.
+  // 302 (temporário) porque a página pode voltar; a regra some sozinha quando o `hidden` sai.
+  if (hiddenServices.length) {
+    const file = join(paths.dist, '_redirects');
+    const rules = hiddenServices.flatMap((s) => [s.path, s.path.replace(/\/$/, '')]).map((from) => `${from}  /especialistas/  302`);
+    const current = existsSync(file) ? await readFile(file, 'utf8') : '';
+    // Antes das regras com curinga, que precisam ficar por último
+    const mark = '# Regras com curinga';
+    const i = current.indexOf(mark);
+    const block = ['# Serviços ocultos (gerado pelo build a partir de site.ts)', ...rules, '', ''].join('\n');
+    await write(file, i < 0 ? `${current.trimEnd()}\n\n${block}` : current.slice(0, i) + block + current.slice(i));
+  }
   // Logo para schema/Organization e e-mails
   await sharp(join(paths.img, 'logo-ventura.png')).resize({ width: 1280 }).png({ compressionLevel: 9, palette: true, quality: 90 }).toFile(join(paths.dist, 'logo-ventura.png'));
   await makeAppIcons(await readFile(join(paths.src, 'assets/favicon.svg'), 'utf8'));
