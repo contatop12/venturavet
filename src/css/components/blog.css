@@ -32,6 +32,13 @@
 .share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; .share__title { flex-basis: 100%; margin: 0; } }
 .share__btn { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; background: var(--nevoa); color: var(--tinta); transition: background-color 0.2s; &:hover { background: var(--laranja-suave); } &.is-copied { background: var(--laranja); } }
 .article__body { font-size: 1.1rem; }
+/* Índice do artigo pilar do Rankeando: vem dentro do conteúdo (<nav class="rankeando-sumario">) e, nesses posts, o sumário lateral do site não aparece. */
+.rankeando-sumario { margin-block: 1.75rem 2.25rem; padding: 1.15rem 1.35rem 1.25rem; border: 1px solid var(--linha); border-radius: var(--r-md); background: var(--nevoa); font-size: 0.98rem; line-height: 1.45; }
+.rankeando-sumario > :first-child:not(ol, ul) { margin: 0 0 0.7rem; font-family: var(--f-display); font-size: 1.05rem; font-weight: 800; letter-spacing: 0; }
+.rankeando-sumario :is(ol, ul) { margin: 0; padding-left: 1.35rem; display: grid; gap: 0.4rem; list-style: decimal; }
+.rankeando-sumario li { margin: 0; padding-left: 0.15rem; }
+.rankeando-sumario li::marker { color: var(--tinta-2); font-weight: 700; }
+.rankeando-sumario a { color: var(--tinta); font-weight: 600; text-decoration: underline; text-decoration-color: var(--linha); text-underline-offset: 0.22em; &:hover { color: var(--laranja-texto); text-decoration-color: currentColor; } }
 .article__note { display: flex; gap: 1rem; margin-top: 3rem !important; padding: 1.25rem 1.5rem; border-radius: var(--r-md); background: var(--nevoa); font-size: 0.98rem; line-height: 1.6; .icon { flex: none; width: 1.6rem; height: 1.6rem; color: var(--laranja-texto); } }
 @media (max-width: 900px) {
   .article__layout { grid-template-columns: 1fr; }

@@ -24,11 +24,6 @@ export class MemoriaStore implements P12Store {
     const e = this.entregas.get(id);
     return e ? { status: e.status, corpo: e.corpo } : null;
   }
-  async salvarPing(e: NovaEntrega, agora: string) {
-    this.guardar(e, agora);
-    const ontem = new Date(Date.parse(agora) - 86_400_000).toISOString();
-    for (const [k, v] of this.entregas) if (v.evento === 'ping' && v.recebidoEm < ontem) this.entregas.delete(k);
-  }
   async salvarEntrega(e: NovaEntrega, agora: string) {
     this.guardar(e, agora);
   }

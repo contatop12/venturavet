@@ -38,8 +38,6 @@ export type Substituicao = {
 
 export interface P12Store {
   entrega(entrega: string): Promise<EntregaSalva | null>;
-  /** Keeps a ping's answer (and forgets pings older than a day: their ids are random). */
-  salvarPing(entrega: NovaEntrega, agora: string): Promise<void>;
   porId(id: string): Promise<Registro | null>;
   idDoSlug(slug: string): Promise<string | null>;
   /** Posts that keep `slug` among their old slugs (301s). */
@@ -83,7 +81,6 @@ export interface P12Store {
   slugAtualDoAntigo(slug: string): Promise<string | null>;
 }
 
-const UM_DIA = 24 * 60 * 60 * 1000;
 
 type Linha = {
   id: string;
@@ -151,14 +148,6 @@ export class D1Store implements P12Store {
 
   async entrega(entrega: string) {
     return this.db.prepare('SELECT status, corpo FROM p12_entregas WHERE entrega = ?').bind(entrega).first<EntregaSalva>();
-  }
-
-  async salvarPing(e: NovaEntrega, agora: string) {
-    const ontem = new Date(Date.parse(agora) - UM_DIA).toISOString();
-    await this.db.batch([
-      this.novaEntrega(e, agora),
-      this.db.prepare("DELETE FROM p12_entregas WHERE evento = 'ping' AND recebido_em < ?").bind(ontem),
-    ]);
   }
 
   async salvarEntrega(e: NovaEntrega, agora: string) {

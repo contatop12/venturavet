@@ -45,7 +45,8 @@ function mudouTrocas(deps: Dependencias) {
   }
 }
 
-const LEITURAS = new Set(['categorias.listar', 'posts.listar', 'post.ler']);
+// The contract's reads: never kept, never answered from a kept delivery (CONTRATO.md, "Entrega repetida").
+const LEITURAS = new Set(['ping', 'categorias.listar', 'posts.listar', 'post.ler']);
 const NAO_EXISTE = () => erro(404, 'nao_encontrado', 'post não existe');
 
 export async function handleP12Webhook(request: Request, deps: Dependencias): Promise<Response> {
@@ -62,7 +63,7 @@ export async function handleP12Webhook(request: Request, deps: Dependencias): Pr
   if (conferencia !== 'ok') return json(ERROS.assinatura());
 
   const cabecalhoEvento = lerCabecalhoDoRankeando(request.headers, 'Evento');
-  // The reads (categorias.listar, posts.listar, post.ler) only read: each request has a new delivery id and its answer is always fresh, never a kept one.
+  // The reads (ping, categorias.listar, posts.listar, post.ler) only read: each request has a new delivery id and its answer is always fresh, never a kept one.
   const leitura = cabecalhoEvento !== null && LEITURAS.has(cabecalhoEvento);
   const entrega = lerCabecalhoDoRankeando(request.headers, 'Entrega') ?? '';
   if (!leitura && (!entrega || entrega.length > 300)) return json(ERROS.corpo('cabeçalho X-Rankeando-Entrega ausente ou inválido'));
@@ -82,8 +83,8 @@ export async function handleP12Webhook(request: Request, deps: Dependencias): Pr
       const doBanco = new Set(todas.map((c) => c.slug));
       const fixas = (await deps.categoriasDoSite()).filter((c) => !doBanco.has(c.slug));
       const base = Math.max(-1, ...todas.map((c) => c.ordem));
+      // The contract's answer to categorias.listar carries only `categorias`, without `ok`.
       return json(resposta(200, {
-        ok: true,
         categorias: [...todas.map((c) => ({
           slug: c.slug,
           nome: c.nome,
@@ -112,9 +113,8 @@ export async function handleP12Webhook(request: Request, deps: Dependencias): Pr
     const nova = (r: Resposta) => ({ entrega, evento: evento.evento, status: r.status, corpo: JSON.stringify(r.corpo) });
 
     if (evento.evento === 'ping') {
-      const r = resposta(200, { ok: true, desafio: evento.desafio, contrato: CONTRATO, recursos: [...RECURSOS] });
-      await deps.store.salvarPing(nova(r), agora);
-      return json(r);
+      // A read: answered fresh every time, nothing is kept (a repeated delivery id must still echo the challenge it brought).
+      return json(resposta(200, { ok: true, desafio: evento.desafio, contrato: CONTRATO, recursos: [...RECURSOS] }));
     }
     if (evento.evento === 'categorias') {
       const r = resposta(200, { ok: true });

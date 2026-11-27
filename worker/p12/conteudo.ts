@@ -69,17 +69,22 @@ export async function prepararConteudo(html: string): Promise<Conteudo> {
 
   // Headings of the cleaned body, in order: level (the page's h1 is the title, so h1 counts as h2), text as HTML.
   const titulos: { depth: number; id: string | null; texto: string }[] = [];
+  // A pillar article brings its own index (<nav class="rankeando-sumario">, links to the h2 ids it carries): the page shows
+  // that one as it came and leaves the site's own summary out, so the post never has two indexes (CONTRATO.md, post.publicar).
+  let indiceDoRankeando = false;
   await passar(
     limpo,
-    new HTMLRewriter().on(TITULOS, {
-      element(el) {
-        titulos.push({ depth: Math.max(2, Number(el.tagName.slice(1))), id: el.getAttribute('id'), texto: '' });
-      },
-      text(t) {
-        const atual = titulos.at(-1);
-        if (atual) atual.texto += t.text;
-      },
-    }),
+    new HTMLRewriter()
+      .on('nav.rankeando-sumario', { element() { indiceDoRankeando = true; } })
+      .on(TITULOS, {
+        element(el) {
+          titulos.push({ depth: Math.max(2, Number(el.tagName.slice(1))), id: el.getAttribute('id'), texto: '' });
+        },
+        text(t) {
+          const atual = titulos.at(-1);
+          if (atual) atual.texto += t.text;
+        },
+      }),
   );
   const slug = slugger();
   const lista = titulos.map((t) => {
@@ -98,5 +103,5 @@ export async function prepararConteudo(html: string): Promise<Conteudo> {
       },
     }),
   );
-  return { html: final, toc: toc(lista.filter((t) => t.text)) };
+  return { html: final, toc: indiceDoRankeando ? [] : toc(lista.filter((t) => t.text)) };
 }

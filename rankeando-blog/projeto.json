@@ -1,0 +1,12 @@
+{
+  "contrato": 3,
+  "projeto": {
+    "nome": "Ventura Vet",
+    "dominio": "https://venturavet.com.br"
+  },
+  "conector_id": "d295f788-3205-4fea-a12f-bec56214ce2e",
+  "publisher_url": "https://app.rankeando.com.br",
+  "avisar_url": "https://app.rankeando.com.br/api/conectores/site/avisar",
+  "url_recebimento": "https://venturavet.com.br/api/p12/webhook",
+  "chave_secreta": "fica em RANKEANDO_WEBHOOK_SECRET; não vem no pacote"
+}

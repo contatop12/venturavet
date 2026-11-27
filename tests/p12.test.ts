@@ -56,6 +56,10 @@ test('ping assinado devolve o desafio, o contrato 3 e os recursos; ping sem assi
   const ok = await enviar(d, 'ping', { evento: 'ping', contrato: 1, desafio: 'abc' }, 'ping-1');
   assert.equal(ok.status, 200);
   assert.deepEqual(ok.corpo, { ok: true, desafio: 'abc', contrato: 3, recursos: ['categorias.listar', 'categorias.mesclar', 'posts.listar', 'post.ler', 'post.substituir', 'post.restaurar'] });
+  // O ping é uma leitura: nada é guardado, e a mesma entrega com outro desafio devolve o desafio que veio agora.
+  const repetido = await enviar(d, 'ping', { evento: 'ping', contrato: 1, desafio: 'outro' }, 'ping-1');
+  assert.equal(repetido.corpo.desafio, 'outro');
+  assert.equal(await d.store.entrega('ping-1'), null);
   const errada = await enviar(d, 'ping', { evento: 'ping', contrato: 1, desafio: 'abc' }, 'ping-2', { segredo: 'outra-chave' });
   assert.equal(errada.status, 401);
   assert.equal(errada.corpo.erro, 'assinatura_invalida');
