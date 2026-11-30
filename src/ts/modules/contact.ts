@@ -12,6 +12,9 @@ export default function initContact() {
   if (!form) return;
   const startedAt = performance.now();
   const number = form.dataset.whatsapp!;
+  // Day Care, Hotel e Natação vão para o WhatsApp da equipe de hotel
+  const numberFor = (necessidade: string) =>
+    /hotel|day care|nata/i.test(necessidade) && form.dataset.whatsappHotel ? form.dataset.whatsappHotel : number;
   const email = form.dataset.email!;
   const status = $('[data-form-status]', form);
   const phone = form.elements.namedItem('telefone') as HTMLInputElement;
@@ -88,7 +91,7 @@ export default function initContact() {
     const text = compose();
     const url = via === 'email'
       ? `mailto:${email}?subject=${encodeURIComponent('Contato pelo site — ' + (new FormData(form).get('necessidade') || 'Atendimento'))}&body=${encodeURIComponent(text.replace(/\*/g, ''))}`
-      : `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+      : `https://wa.me/${numberFor(String(new FormData(form).get('necessidade') ?? ''))}?text=${encodeURIComponent(text)}`;
     window.dataLayer?.push({ event: 'form_submit', form_channel: via });
     window.open(url, via === 'email' ? '_self' : '_blank', 'noopener');
     if (status) status.textContent = via === 'email' ? 'Abrimos seu aplicativo de e-mail com a mensagem pronta.' : 'Abrimos o WhatsApp com a sua mensagem pronta — é só tocar em enviar.';

@@ -126,7 +126,7 @@ function serviceNode(s: Service, image?: string) {
     provider: { '@id': ORG },
     areaServed: site.areaServed.map((name) => ({ '@type': name === 'São Paulo' ? 'City' : 'Place', name: name === 'São Paulo' ? name : `${name}, São Paulo - SP` })),
     availableChannel: [
-      { '@type': 'ServiceChannel', name: 'WhatsApp', serviceUrl: waLink(s.waMessage) },
+      { '@type': 'ServiceChannel', name: 'WhatsApp', serviceUrl: waLink(s.waMessage, s.slug) },
       { '@type': 'ServiceChannel', name: 'Presencial', serviceLocation: { '@id': ORG } },
     ],
   };

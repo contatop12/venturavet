@@ -132,6 +132,8 @@ export const site = {
 
   phone: { display: '(11) 3884-7758', e164: '+551138847758' },
   whatsapp: { display: '(11) 95048-1577', number: '5511950481577', defaultMessage: 'Olá! Vim pelo site e gostaria de mais informações.' },
+  /** WhatsApp da equipe de Day Care, Hotel e Natação (ver `hotelServices`). */
+  whatsappHotel: { display: '(11) 94533-0208', number: '5511945330208' },
   email: 'contato@venturavet.com.br',
 
   address: {
@@ -593,6 +595,17 @@ export const categories: Record<string, string> = {
   'sem-categoria': 'Geral',
 };
 
-export function waLink(message: string = site.whatsapp.defaultMessage) {
-  return `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(message)}`;
+/**
+ * Serviços atendidos pelo WhatsApp da equipe de Day Care, Hotel e Natação (`site.whatsappHotel`):
+ * opções do seletor, `data-service` dos botões e `service` das páginas.
+ */
+export const hotelServices = new Set(['day-care', 'hotel', 'natacao', 'day-care-e-hotel', 'day-care-para-cachorros', 'hotel-para-cachorros', 'hotel-para-gatos']);
+
+/** Número de WhatsApp de um serviço: o da equipe de hotel para Day Care/Hotel/Natação, o da clínica para o resto. */
+export function waNumber(service?: string) {
+  return service && hotelServices.has(service) ? site.whatsappHotel.number : site.whatsapp.number;
+}
+
+export function waLink(message: string = site.whatsapp.defaultMessage, service?: string) {
+  return `https://wa.me/${waNumber(service)}?text=${encodeURIComponent(message)}`;
 }

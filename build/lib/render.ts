@@ -153,9 +153,10 @@ export async function renderPage(meta: PageMeta, body: string, assets: Assets, e
   // data-service e data-pos alimentam a medição por serviço e posição do botão (analytics.ts).
   $('a[data-wa]').each((_, a) => {
     const el = $(a);
-    el.attr('href', waLink(el.attr('data-wa') || undefined));
     el.attr({ target: '_blank', rel: 'noopener', 'data-track': 'whatsapp' });
     if (!el.attr('data-service')) el.attr('data-service', meta.service ?? (meta.type === 'home' ? 'home' : 'geral'));
+    // Day Care, Hotel e Natação vão para o WhatsApp da equipe de hotel (waNumber em site.ts)
+    el.attr('href', waLink(el.attr('data-wa') || undefined, el.attr('data-service')));
     if (!el.attr('data-pos')) el.attr('data-pos', position(el));
     el.removeAttr('data-wa');
   });
