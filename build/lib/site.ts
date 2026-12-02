@@ -193,19 +193,17 @@ export const site = {
 
   /**
    * Horários (briefing do cliente, nov/2026). Formato schema.org: dias em inglês, horas HH:MM.
-   * Domingo: fechado.
+   * Sábado e domingo: fechado (clínica, laboratório e banho e tosa; alterado em 30/11/2026).
    */
   hours: {
     clinic: [
       { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' },
-      { days: ['Saturday'], opens: '09:00', closes: '16:00' },
     ] as { days: string[]; opens: string; closes: string }[],
-    clinicDisplay: 'Seg. a sex., 9h às 18h · Sáb., 9h às 16h · Dom., fechado',
+    clinicDisplay: 'Seg. a sex., 9h às 18h · Sáb. e dom., fechado',
     grooming: [
-      { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '17:00' },
-      { days: ['Saturday'], opens: '09:00', closes: '15:00' },
+      { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' },
     ],
-    groomingDisplay: 'Seg. a sex., 9h às 17h · Sáb., 9h às 15h',
+    groomingDisplay: 'Seg. a sex., 9h às 18h · Sáb. e dom., fechado',
     daycareDisplay: 'Rotina das 7h às 21h',
     /** Hotéis: acompanhamento contínuo, que não é horário de funcionamento da clínica. */
     hotelDisplay: 'Monitores 24 horas, todos os dias · entrada e saída em horários combinados',
