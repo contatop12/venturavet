@@ -132,6 +132,7 @@ function serviceNode(s: Service, image?: string) {
   };
   if (image) node.image = abs(image);
   if (s.slug === 'banho-e-tosa') node.hoursAvailable = openingHours(site.hours.grooming);
+  else if (s.slug === 'day-care-para-cachorros') node.hoursAvailable = openingHours(site.hours.daycare);
   else if (['clinica-veterinaria', 'laboratorio', 'castracao'].includes(s.slug)) node.hoursAvailable = openingHours(site.hours.clinic);
   if (s.audience) node.audience = { '@type': 'Audience', audienceType: s.audience };
   return node;

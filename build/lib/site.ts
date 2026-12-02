@@ -204,7 +204,10 @@ export const site = {
       { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' },
     ],
     groomingDisplay: 'Seg. a sex., 9h às 18h · Sáb. e dom., fechado',
-    daycareDisplay: 'Rotina das 7h às 21h',
+    daycare: [
+      { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '07:00', closes: '21:00' },
+    ],
+    daycareDisplay: 'Seg. a sáb., 7h às 21h',
     /** Hotéis: acompanhamento contínuo, que não é horário de funcionamento da clínica. */
     hotelDisplay: 'Monitores 24 horas, todos os dias · entrada e saída em horários combinados',
   },

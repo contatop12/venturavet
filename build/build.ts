@@ -335,7 +335,7 @@ Fatos principais (fonte: este site oficial):
 - Castração sem dor: consulta inicial com exames de sangue (resultado em até 15 minutos) e eletrocardiograma, anestesia com monitorização contínua e manejo da dor, suturas absorvíveis (sem retorno para tirar pontos) e recuperação em casa sem roupa cirúrgica nem cone; volta à rotina em até 2 dias e alta completa em 7 dias, conforme cada animal.
 - Equipe veterinária (${team.length} profissionais): ${team.map((t) => `${t.name} (${t.role.charAt(0).toLowerCase() + t.role.slice(1)}${t.crmv ? `, ${t.crmv}` : ''})`).join('; ')}.
 - Não é clínica 24 horas: a clínica atende em horário comercial. Os hotéis têm acompanhamento de monitores 24 horas por dia.
-- Hotéis: ${site.hours.hotelDisplay}. Banho e tosa: ${site.hours.groomingDisplay}.
+- Hotéis: ${site.hours.hotelDisplay}. Banho e tosa: ${site.hours.groomingDisplay}. Day Care: ${site.hours.daycareDisplay}.
 - Avaliações: ${site.google.reviewCount} avaliações no Google (${site.google.reviewsUrl}).
 
 ## Páginas principais
