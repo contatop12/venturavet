@@ -95,5 +95,35 @@ export default function initContact() {
     window.dataLayer?.push({ event: 'form_submit', form_channel: via });
     window.open(url, via === 'email' ? '_self' : '_blank', 'noopener');
     if (status) status.textContent = via === 'email' ? 'Abrimos seu aplicativo de e-mail com a mensagem pronta.' : 'Abrimos o WhatsApp com a sua mensagem pronta — é só tocar em enviar.';
+    showConfirmation(via, url);
   });
+
+  // Janela de confirmação: avisa que a equipe vai retornar e oferece reabrir o WhatsApp/e-mail
+  const ok = $<HTMLDialogElement>('[data-form-ok]');
+  const showConfirmation = (via: string, url: string) => {
+    if (!ok || typeof ok.showModal !== 'function') return; // sem <dialog>: fica a mensagem em [data-form-status]
+    const nome = String(new FormData(form).get('nome') ?? '').trim().split(/\s+/)[0];
+    const set = (sel: string, text: string) => { const el = $(sel, ok); if (el) el.textContent = text; };
+    set('[data-form-ok-nome]', nome ? `, ${nome}` : '');
+    set('[data-form-ok-canal]', via === 'email'
+      ? 'Abrimos o seu aplicativo de e-mail com a mensagem pronta: é só enviar.'
+      : 'Abrimos o WhatsApp com a sua mensagem pronta: é só tocar em enviar para agilizar o atendimento.');
+    set('[data-form-ok-retry]', via === 'email' ? 'O e-mail não abriu?' : 'O WhatsApp não abriu?');
+    const link = $<HTMLAnchorElement>('[data-form-ok-link]', ok);
+    if (link) {
+      link.href = url;
+      if (via === 'email') link.removeAttribute('target');
+      else link.target = '_blank';
+    }
+    ok.showModal();
+  };
+  if (ok) {
+    ok.addEventListener('click', (e) => { if (e.target === ok) ok.close(); }); // clique no fundo fecha
+    ok.addEventListener('toggle', () => document.documentElement.classList.toggle('atend-open', ok.open));
+    // Fechou a confirmação: limpa o formulário para não registrar o mesmo contato duas vezes
+    ok.addEventListener('close', () => {
+      form.reset();
+      if (status) status.textContent = '';
+    });
+  }
 }

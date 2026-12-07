@@ -32,4 +32,12 @@ fieldset.field { border: 0; padding: 0; min-width: 0; }
 .form__hint { font-size: 0.88rem; color: var(--tinta-2); }
 /* Armadilha anti-robô: invisível para pessoas e leitores de tela */
 .form__hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+/* Confirmação depois do envio (<dialog class="atend form-ok">): mesmo painel do seletor de atendimento,
+   centralizado no desktop; no celular segue como folha inferior (regra de .atend em nav.css). */
+.form-ok__texto { display: grid; gap: 0.6rem; }
+.form-ok__actions { display: flex; margin: 0.25rem 0 0; .btn { flex: 1; justify-content: center; } }
+@media (min-width: 601px) {
+  .form-ok { margin: auto; &[open] { animation-name: form-ok-in; } }
+  @keyframes form-ok-in { from { opacity: 0; transform: translateY(1rem) scale(0.98); } }
+}
 .form__status { padding: 1rem 1.25rem; border-radius: var(--r-sm); background: #e7f7ee; color: #0b5a2e; font-weight: 600; &:empty { display: none; } }

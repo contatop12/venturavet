@@ -95,6 +95,20 @@ priority: 0.8
       <p class="form__hint">Seus dados vão para a equipe do Ventura Vet, que retorna o contato, e abrimos o WhatsApp (ou o e-mail) com a mensagem pronta.</p>
     </form>
 
+    <!-- Confirmação depois do envio (aberta por contact.ts) -->
+    <dialog class="atend form-ok" id="contato-ok" aria-labelledby="contato-ok-titulo" aria-describedby="contato-ok-texto" data-form-ok>
+      <form class="atend__panel" method="dialog">
+        <button class="atend__close" type="submit"><span class="sr-only">Fechar</span><x-icon name="x"></x-icon></button>
+        <p class="atend__title" id="contato-ok-titulo"><x-icon name="circle-check"></x-icon>Recebemos seu contato!</p>
+        <div class="form-ok__texto" id="contato-ok-texto">
+          <p class="atend__lede">Obrigado<span data-form-ok-nome></span>! A equipe do Ventura vai entrar em contato com você em breve.</p>
+          <p class="atend__lede" data-form-ok-canal>Abrimos o WhatsApp com a sua mensagem pronta: é só tocar em enviar para agilizar o atendimento.</p>
+        </div>
+        <p class="form-ok__actions"><button class="btn" type="submit" autofocus>Entendi</button></p>
+        <p class="atend__note"><span data-form-ok-retry>O WhatsApp não abriu?</span> <a data-form-ok-link target="_blank" rel="noopener">Abrir de novo</a>. Se for urgente, ligue para <a href="tel:{{site.phone.e164}}" data-track="phone">{{site.phone.display}}</a>.</p>
+      </form>
+    </dialog>
+
     <aside class="contact__aside">
       <div class="contact__card">
         <h2>Visite a clínica</h2>
