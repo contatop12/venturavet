@@ -1,5 +1,6 @@
 import { $ } from './dom';
 import { getAttribution } from './attribution';
+import { telefoneBrasileiro } from '../../../worker/antispam';
 
 /**
  * Formulário de contato: valida, registra o lead (POST /api/contato → Worker → n8n)
@@ -38,6 +39,7 @@ export default function initContact() {
       if (el.type === 'checkbox' && !el.checked) msg = 'Marque para continuar.';
       else if (el.type !== 'checkbox' && !el.value.trim()) msg = 'Preencha este campo.';
       else if (el.name === 'telefone' && el.value.replace(/\D/g, '').length < 10) msg = 'Informe DDD + número.';
+      else if (el.name === 'telefone' && !telefoneBrasileiro(el.value)) msg = 'Confira o número: DDD ou telefone inválido.';
       setError(el, msg);
       if (msg && !first) first = el;
     });

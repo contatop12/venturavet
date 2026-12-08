@@ -9,6 +9,7 @@
  * Tipos de Env: worker/worker-configuration.d.ts (gerado por `npm run cf:types`).
  */
 
+import { telefoneBrasileiro, temLink } from './antispam';
 import { segredoDoRankeando } from './p12/assinatura';
 import { categoriasDoSite, fonteDoSite, servirSite, slugDoSite } from './p12/site';
 import { D1Store } from './p12/store';
@@ -34,12 +35,6 @@ const line = (v: unknown, max: number) => (typeof v === 'string' ? v.replace(/\s
 /** Texto livre: preserva quebras de linha (no máximo 2 seguidas). */
 const block = (v: unknown, max: number) =>
   typeof v === 'string' ? v.replace(/\r\n?/g, '\n').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, max) : '';
-
-function toE164(digits: string) {
-  if ((digits.length === 12 || digits.length === 13) && digits.startsWith('55')) return `+${digits}`;
-  if (digits.length === 10 || digits.length === 11) return `+55${digits}`;
-  return '';
-}
 
 async function contato(request: Request, env: Env, url: URL): Promise<Response> {
   if (request.method !== 'POST') return new Response(null, { status: 405, headers: { allow: 'POST' } });
@@ -80,15 +75,21 @@ async function contato(request: Request, env: Env, url: URL): Promise<Response> 
     necessidade: line(body.necessidade, 60),
     mensagem: block(body.mensagem, 2000),
   };
-  lead.telefoneE164 = toE164(lead.telefone.replace(/\D/g, ''));
+  lead.telefoneE164 = telefoneBrasileiro(lead.telefone);
 
   const campos: Record<string, string> = {};
   if (lead.nome.length < 2) campos.nome = 'Preencha este campo.';
-  if (!lead.telefoneE164) campos.telefone = 'Informe DDD + número.';
+  if (!lead.telefoneE164) campos.telefone = 'Informe um telefone válido, com DDD.';
   if (!lead.pet) campos.pet = 'Preencha este campo.';
   if (lead.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(lead.email)) campos.email = 'E-mail inválido.';
   if (body.consentimento !== true) campos.consentimento = 'Marque para continuar.';
   if (Object.keys(campos).length) return json({ ok: false, erro: 'validacao', campos }, 422);
+
+  // Link no nome, no pet ou na mensagem é spam (tutor não manda link pelo formulário). Mesmo "ok" das armadilhas.
+  if (temLink([lead.nome, lead.pet, lead.raca, lead.mensagem].join('\n'))) {
+    console.warn(`[contato] descartado: link no texto (${request.cf?.country ?? '?'})`);
+    return json({ ok: true });
+  }
 
   if (!env.N8N_WEBHOOK_URL) {
     console.error('[contato] N8N_WEBHOOK_URL não configurado');
