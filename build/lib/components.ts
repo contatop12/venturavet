@@ -209,6 +209,16 @@ export const components: Record<string, Component> = {
     return `<div class="profs${main ? '' : ' profs--sem-destaque'}">${main ? card(main, 'article') : ''}${rest.length ? `<ul class="profs__lista">${rest.map((p) => card(p, 'li')).join('')}</ul>` : ''}</div>`;
   },
 
+  /**
+   * Faixa de aviso logo abaixo do cabeçalho, em todas as páginas: texto contínuo em carrossel (animação só em CSS).
+   * Duas metades iguais para o laço não ter emenda; leitores de tela recebem o texto uma vez só.
+   */
+  'x-faixa-aviso': () => {
+    const itens = ['Apenas atendimento particular', 'Não atendemos convênio'];
+    const grupo = Array.from({ length: 6 }, () => itens.map((t) => `<span>${esc(t)}</span>`).join('')).join('');
+    return `<div class="faixa-aviso"><p class="sr-only">${esc(itens.join('. '))}.</p><div class="faixa-aviso__trilho" aria-hidden="true"><div class="faixa-aviso__grupo">${grupo}</div><div class="faixa-aviso__grupo">${grupo}</div></div></div>`;
+  },
+
   /** "Também no Ventura": os sete serviços principais (menos o atual), no fim das páginas de serviço. */
   'x-service-nav': ($, el, ctx) => {
     const current = el.attr('current');

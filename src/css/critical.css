@@ -157,6 +157,20 @@ main:focus { outline: none; }
 .topbar__links { margin-left: auto; display: flex; align-items: center; a { padding: 0.35rem 0.9rem; } a + a { border-left: 1px solid rgb(255 255 255 / 35%); } }
 @media (max-width: 960px) { .topbar { display: none; } }
 
+/* Faixa de aviso abaixo do cabeçalho (todas as páginas): texto contínuo em carrossel.
+   O trilho tem duas metades iguais; andar 50% fecha o laço sem emenda. Parado com movimento reduzido. */
+.faixa-aviso { overflow: hidden; background: var(--laranja); color: var(--tinta); }
+.faixa-aviso__trilho { display: flex; width: max-content; animation: faixa-aviso 40s linear infinite; }
+.faixa-aviso:hover .faixa-aviso__trilho { animation-play-state: paused; }
+.faixa-aviso__grupo { display: flex; flex: none; }
+.faixa-aviso__grupo span {
+  display: inline-flex; align-items: center; gap: 1.25rem; padding: 0.6rem 0 0.6rem 1.25rem; white-space: nowrap;
+  font-family: var(--f-display); font-size: 0.95rem; font-weight: 800; letter-spacing: 0.01em; line-height: 1.2;
+}
+.faixa-aviso__grupo span::before { content: ''; flex: none; width: 0.45em; height: 0.45em; border-radius: 999px; background: var(--tinta); }
+@keyframes faixa-aviso { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .faixa-aviso__trilho { animation: none; } }
+
 .header {
   position: sticky; top: 0; z-index: 50;
   background: rgb(255 255 255 / 94%);

@@ -22,7 +22,7 @@
 }
 
 @media print {
-  .topbar, .header, .wa-float, .cta-final, .footer__social, .share, .svc-nav, .ticker { display: none !important; }
+  .topbar, .header, .faixa-aviso, .wa-float, .cta-final, .footer__social, .share, .svc-nav, .ticker { display: none !important; }
   body { font-size: 11pt; }
   a[href^='http']::after { content: ' (' attr(href) ')'; font-size: 0.8em; }
 }

@@ -19,7 +19,7 @@ const send = (method, params = {}) => new Promise((r) => { const i = ++id; pend.
 
 const probe = `(() => {
   const vw = document.documentElement.clientWidth, out = [];
-  const skip = (el) => el.closest('[data-marquee], .ticker, dialog:not([open]), .sr-only, .nav__sub, .nav, noscript') ;
+  const skip = (el) => el.closest('[data-marquee], .ticker, .faixa-aviso, dialog:not([open]), .sr-only, .nav__sub, .nav, noscript') ;
   const name = (el) => el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\\s+/).slice(0,2).join('.') : '');
   document.querySelectorAll('a, button, h1, h2, h3, h4, p, li, summary, dt, dd, figcaption, span, strong, label').forEach((el) => {
     if (skip(el)) return;
