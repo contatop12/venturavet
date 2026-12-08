@@ -160,7 +160,7 @@ main:focus { outline: none; }
 /* Faixa de aviso abaixo do cabeçalho (todas as páginas): texto contínuo em carrossel.
    O trilho tem duas metades iguais; andar 50% fecha o laço sem emenda. Parado com movimento reduzido. */
 .faixa-aviso { overflow: hidden; background: var(--laranja); color: var(--tinta); }
-.faixa-aviso__trilho { display: flex; width: max-content; animation: faixa-aviso 40s linear infinite; }
+.faixa-aviso__trilho { display: flex; width: max-content; animation: faixa-aviso 75s linear infinite; }
 .faixa-aviso:hover .faixa-aviso__trilho { animation-play-state: paused; }
 .faixa-aviso__grupo { display: flex; flex: none; }
 .faixa-aviso__grupo span {
