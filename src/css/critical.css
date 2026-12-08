@@ -299,13 +299,15 @@ main:focus { outline: none; }
   .hero__pet img { height: min(60svh, 42vw); }
 }
 @media (max-width: 960px) {
-  .hero__grid { grid-template-columns: 1fr; grid-template-areas: 'copy' 'art' 'menu'; }
+  /* Celular e tablet: sem o botão "Entrar em contato" (o cabeçalho e o botão flutuante já levam ao atendimento);
+     os atalhos dos serviços sobem para a primeira dobra, logo abaixo do título, e a foto vem depois */
+  .hero__grid { grid-template-columns: 1fr; grid-template-areas: 'copy' 'menu' 'art'; }
   .hero__copy { padding-block: 2rem 0.5rem; text-align: center; }
-  .hero__actions { justify-content: center; }
+  .hero__actions { display: none; }
   .hero__art { max-width: 26rem; padding-top: 1rem; }
   /* Botões dos serviços em grade de duas colunas, todos visíveis (sem carrossel) */
   .hero__menu {
-    justify-self: stretch; width: auto; margin-block: 0; padding-block: 1.25rem 2rem;
+    justify-self: stretch; width: auto; margin-block: 0; padding-block: 1.5rem 0.75rem;
     display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem;
     a { min-height: 3.25rem; padding: 0.6rem 0.8rem; border: 0; border-radius: var(--r-sm); background: var(--branco); font-size: 0.98rem; box-shadow: 0 6px 16px -10px rgb(19 41 61 / 35%); }
     a:last-child:nth-child(odd) { grid-column: 1 / -1; }
