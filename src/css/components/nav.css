@@ -108,7 +108,11 @@
   .menu-open .menu-btn .icon-menu { display: none; }
   .menu-open .menu-btn .icon-x { display: block; }
   .menu-open { overflow: hidden; }
-  .menu-open .header { transform: none !important; }
+  /* O painel é fixed dentro do cabeçalho: transform e backdrop-filter no .header o prenderiam à altura
+     do cabeçalho (no iPhone o menu abria cortado, só com o primeiro item). Com o menu aberto, ambos saem.
+     O build guarda só a última das duas declarações: a -webkit- fica por último, igual à que sai no .header.
+     Sem o desfoque, o fundo fica sólido para a página não aparecer atrás do logo. */
+  .menu-open .header { transform: none !important; background: var(--branco); backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
 
 /* Barra de progresso de leitura */
